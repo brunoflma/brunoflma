@@ -38,8 +38,6 @@ def render_activity(summary, activity, atlas, mobile):
     recent = [(r["name"], date.fromisoformat(r["date"]).strftime("%d/%m")) for r in summary["recent"]]
     total = activity["commits"] + activity["prs"] + activity["issues"]
     projects = "1 projeto" if activity["active_projects"] == 1 else f"{activity['active_projects']} projetos"
-    scope = "Projetos públicos próprios, exceto forks e este perfil."
-    rule = "Um dia ativo inclui commit na branch principal, pull request ou issue de minha autoria."
     desc = [
         f"{summary['projects']} projetos públicos e {summary['stars']} estrelas. Atualizado em {updated}.",
         "Repositórios atualizados: " + ", ".join(f"{name} ({day})" for name, day in recent) + "." if recent
@@ -48,7 +46,7 @@ def render_activity(summary, activity, atlas, mobile):
         f"Sequência atual de {days(activity['current'])} e maior sequência de {days(activity['longest'])}.",
         "Linguagens por volume de código: " + ", ".join(f"{name} {percent(part)}" for name, part in rows) + "."
         if rows else "Sem linguagens identificadas.",
-        scope, rule, "Fonte: API do GitHub. Datas em America/Fortaleza.",
+        "Fonte: API do GitHub. Datas em America/Fortaleza.",
     ]
     width = 480 if mobile else 1200
     pad = 26 if mobile else 44
@@ -155,25 +153,10 @@ def render_activity(summary, activity, atlas, mobile):
         label(name, right + 23, y, max_width=column - 126)
         label(percent(part), right + column, y, color=PAPER, face="bold", align="right")
 
-    bottom = max(top + 219, lang_top + 101 + (max(1, len(rows)) - 1) * 32) + 25
+    height = max(top + 219, lang_top + 101 + (max(1, len(rows)) - 1) * 32) + 32
     if not mobile:
-        rect(601, top - 21, 1, bottom - top + 2, line)
-    rect(pad, bottom, width - 2 * pad, 1, line)
-    footer_size = 19 if mobile else 20
-    y = bottom + 33
-    for sentence in (scope, rule):
-        current = ""
-        for word in sentence.split():
-            candidate = (current + " " + word).strip()
-            if current and measure(candidate, "sans", footer_size) > width - 2 * pad:
-                label(current, pad, y, footer_size, MUTED)
-                y += 27
-                current = word
-            else:
-                current = candidate
-        label(current, pad, y, footer_size, MUTED)
-        y += 27
-    height = y + 1
+        divider_top = top - 21
+        rect(601, divider_top, 1, height - 24 - divider_top, line)
     root.set("height", str(height))
     root.set("viewBox", f"0 0 {width} {height}")
     bg.set("height", str(height - 2))

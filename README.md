@@ -1,6 +1,6 @@
 <picture>
   <source media="(max-width: 1100px)" srcset="./assets/lex-profile/hero-v4-mobile.svg">
-  <img src="./assets/lex-profile/hero-v4.svg" width="100%" alt="Bruno Ferreira. Da infraestrutura às ferramentas com IA. Projetos abertos e soluções para o trabalho jurídico. DevOps, Cloud e IA generativa. Servidor, nuvem, banco de dados, código e documento em ilustração plana, no mesmo estilo dos projetos.">
+  <img src="./assets/lex-profile/hero-v4.svg" width="100%" alt="Bruno Ferreira. Da infraestrutura às ferramentas com IA. Projetos abertos e soluções para o trabalho jurídico. Servidor, nuvem, banco de dados, código e documento em ilustração plana, no mesmo estilo dos projetos.">
 </picture>
 
 Sou **Bruno Ferreira**. Trabalho há mais de 15 anos com infraestrutura, sistemas, redes e segurança. Hoje aplico essa experiência em **DevOps, Cloud e IA generativa**, criando ferramentas para pesquisa, documentos e produtividade.
@@ -12,7 +12,7 @@ Mantenho projetos abertos como **Jusmanizer, Claude Session Linker e MD Studio**
 <a href="https://github.com/brunoflma?tab=repositories">
   <picture>
     <source media="(max-width: 1100px)" srcset="./assets/lex-profile/project-stats-mobile.svg">
-    <img src="./assets/lex-profile/project-stats.svg" width="100%" alt="Atividade pública de Bruno Ferreira. 7 projetos públicos e 54 estrelas. Atualizado em 11/12/2026. Repositórios atualizados: jusmanizer (10/12), md-studio (03/12), claude-session-linker (29/11). Nos últimos 365 dias, 325 commits, 234 pull requests e 0 issues em 7 projetos. Sequência atual de 1 dia e maior sequência de 23 dias. Linguagens por volume de código: HTML 84,0%, TypeScript 8,1%, Python 6,2%, JavaScript 1,3%, Outras 0,4%. Projetos públicos próprios, exceto forks e este perfil. Um dia ativo inclui commit na branch principal, pull request ou issue de minha autoria. Fonte: API do GitHub. Datas em America/Fortaleza.">
+    <img src="./assets/lex-profile/project-stats.svg" width="100%" alt="Atividade pública de Bruno Ferreira. 7 projetos públicos e 54 estrelas. Atualizado em 11/12/2026. Repositórios atualizados: jusmanizer (10/12), md-studio (03/12), claude-session-linker (29/11). Nos últimos 365 dias, 325 commits, 234 pull requests e 0 issues em 7 projetos. Sequência atual de 1 dia e maior sequência de 23 dias. Linguagens por volume de código: HTML 84,0%, TypeScript 8,1%, Python 6,2%, JavaScript 1,3%, Outras 0,4%. Fonte: API do GitHub. Datas em America/Fortaleza.">
   </picture>
 </a>
 
