@@ -160,8 +160,11 @@ class ProfileTests(unittest.TestCase):
             tree = ET.fromstring(render_activity(summary, activity, glyph_atlas(), mobile))
             groups = tree.findall(f"{{{SVG}}}g")
             self.assertEqual({g.get("data-face") for g in groups}, {"sans", "bold"})
-            self.assertTrue({"Atividade pública", "Repositórios atualizados", "Atividade em 365 dias", "Linguagens",
-                             "12", "1,2k", "23/10", "Atualizado em 24/10/2026"} <= {g.get("aria-label") for g in groups})
+            labels = {g.get("aria-label") for g in groups}
+            self.assertTrue({"Projetos públicos", "Estrelas", "Repositórios atualizados", "Atividade em 365 dias",
+                             "Linguagens", "12", "1,2k", "23/10"} <= labels)
+            self.assertNotIn("Atividade pública", labels)
+            self.assertFalse(any(label.startswith("Atualizado em") for label in labels))
             glyphs = [el.get("id") for el in tree.findall(f".//{{{SVG}}}defs/{{{SVG}}}path")]
             self.assertEqual(len(glyphs), len(set(glyphs)))
             uses = {el.get("href")[1:] for el in tree.iter(f"{{{SVG}}}use")}

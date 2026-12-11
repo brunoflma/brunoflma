@@ -12,7 +12,7 @@ Mantenho projetos abertos como **Jusmanizer, Claude Session Linker e MD Studio**
 <a href="https://github.com/brunoflma?tab=repositories">
   <picture>
     <source media="(max-width: 1100px)" srcset="./assets/lex-profile/project-stats-mobile.svg">
-    <img src="./assets/lex-profile/project-stats.svg" width="100%" alt="Atividade pública de Bruno Ferreira. 7 projetos públicos e 54 estrelas. Atualizado em 11/12/2026. Repositórios atualizados: jusmanizer (10/12), md-studio (03/12), claude-session-linker (29/11). Nos últimos 365 dias, 325 commits, 234 pull requests e 0 issues em 7 projetos. Sequência atual de 1 dia e maior sequência de 23 dias. Linguagens por volume de código: HTML 84,0%, TypeScript 8,1%, Python 6,2%, JavaScript 1,3%, Outras 0,4%. Fonte: API do GitHub. Datas em America/Fortaleza.">
+    <img src="./assets/lex-profile/project-stats.svg" width="100%" alt="Estatísticas dos projetos de Bruno Ferreira. 7 projetos públicos e 54 estrelas. Repositórios atualizados: jusmanizer (10/12), md-studio (03/12), claude-session-linker (29/11). Nos últimos 365 dias, 325 commits, 234 pull requests e 0 issues em 7 projetos. Sequência atual de 1 dia e maior sequência de 23 dias. Linguagens por volume de código: HTML 84,0%, TypeScript 8,1%, Python 6,2%, JavaScript 1,3%, Outras 0,4%. Fonte: API do GitHub. Datas em America/Fortaleza.">
   </picture>
 </a>
 

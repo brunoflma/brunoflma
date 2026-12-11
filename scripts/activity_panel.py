@@ -34,12 +34,11 @@ def days(count):
 
 def render_activity(summary, activity, atlas, mobile):
     rows = language_rows(activity["languages"])
-    updated = date.fromisoformat(summary["as_of"]).strftime("%d/%m/%Y")
     recent = [(r["name"], date.fromisoformat(r["date"]).strftime("%d/%m")) for r in summary["recent"]]
     total = activity["commits"] + activity["prs"] + activity["issues"]
     projects = "1 projeto" if activity["active_projects"] == 1 else f"{activity['active_projects']} projetos"
     desc = [
-        f"{summary['projects']} projetos públicos e {summary['stars']} estrelas. Atualizado em {updated}.",
+        f"{summary['projects']} projetos públicos e {summary['stars']} estrelas.",
         "Repositórios atualizados: " + ", ".join(f"{name} ({day})" for name, day in recent) + "." if recent
         else "Nenhum envio recente.",
         f"Nos últimos 365 dias, {activity['commits']} commits, {activity['prs']} pull requests e {activity['issues']} issues em {projects}.",
@@ -55,7 +54,7 @@ def render_activity(summary, activity, atlas, mobile):
     heading = 24 if mobile else 26
     body = 21 if mobile else 23
     root = ET.Element(f"{{{SVG}}}svg", {"width": str(width), "role": "img", "aria-labelledby": "title desc"})
-    ET.SubElement(root, f"{{{SVG}}}title", id="title").text = "Atividade pública de Bruno Ferreira"
+    ET.SubElement(root, f"{{{SVG}}}title", id="title").text = "Estatísticas dos projetos de Bruno Ferreira"
     ET.SubElement(root, f"{{{SVG}}}desc", id="desc").text = " ".join(desc)
     defs = ET.SubElement(root, f"{{{SVG}}}defs")
     glyph_ids = set()
@@ -97,19 +96,12 @@ def render_activity(summary, activity, atlas, mobile):
     bg = rect(1, 1, width - 2, 0, "#12232f", 14)
     bg.set("stroke", "#344956")
     line = "#41545f"
-    label("Atividade pública", pad, 49 if mobile else 57, 30 if mobile else 34, face="bold")
-    if mobile:
-        label("Atualizado em " + updated, pad, 81, 20, MUTED)
-    else:
-        label("Atualizado em " + updated, width - pad, 55, 21, MUTED, align="right")
-    rect(pad, 101 if mobile else 83, width - 2 * pad, 1, line)
-
-    y = 159 if mobile else 163
+    y = 63 if mobile else 85
     for index, (value, caption) in enumerate(((summary["projects"], "Projetos públicos"), (summary["stars"], "Estrelas"))):
         x = pad + index * column / 2
         label(compact_number(value), x, y, 48 if mobile else 54, GOLD if index == 0 else PAPER, "bold")
         label(caption, x, y + 32)
-    recent_y = 244 if mobile else 124
+    recent_y = 148 if mobile else 46
     label("Repositórios atualizados", right, recent_y, heading, face="bold")
     if not recent:
         label("Nenhum envio recente", right, recent_y + 38, color=MUTED)
@@ -118,10 +110,10 @@ def render_activity(summary, activity, atlas, mobile):
         label(name, right, y, max_width=column - 92)
         label(day, right + column, y, color=GOLD, align="right")
 
-    split = 374 if mobile else 248
+    split = 278 if mobile else 170
     rect(pad, split, width - 2 * pad, 1, line)
     if not mobile:
-        rect(601, 104, 1, split - 122, line)
+        rect(601, 26, 1, split - 44, line)
     top = split + 43
     label("Atividade em 365 dias", pad, top, heading, face="bold")
     noun = "contribuição" if total == 1 else "contribuições"
