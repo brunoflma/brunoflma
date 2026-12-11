@@ -78,6 +78,8 @@ def render_activity(summary, activity, atlas, mobile):
             text += "…"
         if align == "right":
             x -= measure(text, face, size)
+        elif align == "center":
+            x -= measure(text, face, size) / 2
         font = atlas[face]
         scale = size / font["units"]
         group.set("transform", f"translate({x:.2f} {y:g}) scale({scale:g} {-scale:g})")
@@ -98,9 +100,9 @@ def render_activity(summary, activity, atlas, mobile):
     line = "#41545f"
     y = 63 if mobile else 85
     for index, (value, caption) in enumerate(((summary["projects"], "Projetos públicos"), (summary["stars"], "Estrelas"))):
-        x = pad + index * column / 2
-        label(compact_number(value), x, y, 48 if mobile else 54, GOLD if index == 0 else PAPER, "bold")
-        label(caption, x, y + 32)
+        x = pad + (index + 0.5) * column / 2
+        label(compact_number(value), x, y, 48 if mobile else 54, GOLD if index == 0 else PAPER, "bold", align="center")
+        label(caption, x, y + 32, align="center")
     recent_y = 148 if mobile else 46
     label("Repositórios atualizados", right, recent_y, heading, face="bold")
     if not recent:
@@ -119,14 +121,14 @@ def render_activity(summary, activity, atlas, mobile):
     noun = "contribuição" if total == 1 else "contribuições"
     label(f"{total} {noun} em {projects}", pad, top + 34, color=MUTED)
     for index, (key, caption) in enumerate((("commits", "Commits"), ("prs", "Pull requests"), ("issues", "Issues"))):
-        x = pad + index * column / 3
-        label(compact_number(activity[key]), x, top + 93, 43 if mobile else 48, GOLD, "bold")
-        label(caption, x, top + 125)
+        x = pad + (index + 0.5) * column / 3
+        label(compact_number(activity[key]), x, top + 93, 43 if mobile else 48, GOLD, "bold", align="center")
+        label(caption, x, top + 125, align="center")
     rect(pad, top + 148, column, 1, line)
     for index, (key, caption) in enumerate((("current", "Sequência atual"), ("longest", "Maior sequência"))):
-        x = pad + index * column / 2
-        label(days(activity[key]), x, top + 188, 29 if mobile else 33, face="bold")
-        label(caption, x, top + 219, color=MUTED)
+        x = pad + (index + 0.5) * column / 2
+        label(days(activity[key]), x, top + 188, 29 if mobile else 33, face="bold", align="center")
+        label(caption, x, top + 219, color=MUTED, align="center")
 
     lang_top = top + 279 if mobile else top
     if mobile:
