@@ -51,6 +51,9 @@ def render_activity(summary, activity, atlas, mobile):
     pad = 26 if mobile else 44
     column = width - 2 * pad if mobile else 514
     right = pad if mobile else 646
+    left_metric = pad + column / 5
+    middle_metric = pad + column / 2
+    right_metric = pad + 4 * column / 5
     heading = 24 if mobile else 26
     body = 21 if mobile else 23
     root = ET.Element(f"{{{SVG}}}svg", {"width": str(width), "role": "img", "aria-labelledby": "title desc"})
@@ -99,9 +102,11 @@ def render_activity(summary, activity, atlas, mobile):
     bg.set("stroke", "#344956")
     line = "#41545f"
     y = 63 if mobile else 85
-    for index, (value, caption) in enumerate(((summary["projects"], "Projetos públicos"), (summary["stars"], "Estrelas"))):
-        x = pad + (index + 0.5) * column / 2
-        label(compact_number(value), x, y, 48 if mobile else 54, GOLD if index == 0 else PAPER, "bold", align="center")
+    for x, value, caption, color in (
+        (left_metric, summary["projects"], "Projetos públicos", GOLD),
+        (right_metric, summary["stars"], "Estrelas", PAPER),
+    ):
+        label(compact_number(value), x, y, 48 if mobile else 54, color, "bold", align="center")
         label(caption, x, y + 32, align="center")
     recent_y = 148 if mobile else 46
     label("Repositórios atualizados", right, recent_y, heading, face="bold")
@@ -120,17 +125,25 @@ def render_activity(summary, activity, atlas, mobile):
     label("Atividade em 365 dias", pad, top, heading, face="bold")
     noun = "contribuição" if total == 1 else "contribuições"
     label(f"{total} {noun} em {projects}", pad, top + 34, color=MUTED)
-    for index, (key, caption) in enumerate((("commits", "Commits"), ("prs", "Pull requests"), ("issues", "Issues"))):
-        x = pad + (index + 0.5) * column / 3
-        label(compact_number(activity[key]), x, top + 93, 43 if mobile else 48, GOLD, "bold", align="center")
-        label(caption, x, top + 125, align="center")
-    rect(pad, top + 148, column, 1, line)
-    for index, (key, caption) in enumerate((("current", "Sequência atual"), ("longest", "Maior sequência"))):
-        x = pad + (index + 0.5) * column / 2
-        label(days(activity[key]), x, top + 188, 29 if mobile else 33, face="bold", align="center")
-        label(caption, x, top + 219, color=MUTED, align="center")
+    counts_y = top + 115
+    for x, key, caption in (
+        (left_metric, "commits", "Commits"),
+        (middle_metric, "prs", "Pull requests"),
+        (right_metric, "issues", "Issues"),
+    ):
+        label(compact_number(activity[key]), x, counts_y, 43 if mobile else 48, GOLD, "bold", align="center")
+        label(caption, x, counts_y + 37, align="center")
+    rect(pad, counts_y + 68, column, 1, line)
+    streak_y = counts_y + 127
+    streak_caption_y = streak_y + 38
+    for x, key, caption in (
+        (left_metric, "current", "Sequência atual"),
+        (right_metric, "longest", "Maior sequência"),
+    ):
+        label(days(activity[key]), x, streak_y, 29 if mobile else 33, face="bold", align="center")
+        label(caption, x, streak_caption_y, color=MUTED, align="center")
 
-    lang_top = top + 279 if mobile else top
+    lang_top = streak_caption_y + 77 if mobile else top
     if mobile:
         rect(pad, lang_top - 42, column, 1, line)
     label("Linguagens", right, lang_top, heading, face="bold")
@@ -147,7 +160,7 @@ def render_activity(summary, activity, atlas, mobile):
         label(name, right + 23, y, max_width=column - 126)
         label(percent(part), right + column, y, color=PAPER, face="bold", align="right")
 
-    height = max(top + 219, lang_top + 101 + (max(1, len(rows)) - 1) * 32) + 32
+    height = max(streak_caption_y, lang_top + 101 + (max(1, len(rows)) - 1) * 32) + 32
     if not mobile:
         divider_top = top - 21
         rect(601, divider_top, 1, height - 24 - divider_top, line)
