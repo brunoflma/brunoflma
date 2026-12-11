@@ -12,10 +12,10 @@ from update_profile import ASSETS, ROOT, SVG, main, render, summarize
 PROJECTS = [('jusmanizer', 'https://brunoflma.github.io/jusmanizer/'),
             ('session-linker', 'https://brunoflma.github.io/claude-session-linker/'),
             ('md-studio', 'https://brunoflma.github.io/md-studio/'),
+            ('dissero', 'https://dissero.bfldevlabs.studio/'),
             ('eluxi', 'https://eluxi.bfldevlabs.studio/'),
             ('fons', 'https://fons.bfldevlabs.studio/'),
-            ('zetema', 'https://zetema.bfldevlabs.studio/'),
-            ('dissero', 'https://dissero.bfldevlabs.studio/')]
+            ('zetema', 'https://zetema.bfldevlabs.studio/')]
 
 
 class CardLinks(HTMLParser):

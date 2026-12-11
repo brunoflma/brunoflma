@@ -73,6 +73,15 @@ Também mantenho o **[Context Guardian](https://github.com/brunoflma/context-gua
 
 São quatro produtos independentes. Você escolhe o recurso conforme o trabalho do caso; a revisão e a decisão permanecem com o profissional.
 
+<a href="https://dissero.bfldevlabs.studio/">
+  <picture>
+    <source media="(max-width: 1100px)" srcset="./assets/lex-profile/dissero-mobile.svg">
+    <img src="./assets/lex-profile/dissero.svg" width="100%" alt="Dissero — Elaboração jurídica. Análise, estratégia e minutas em Word, com revisão e decisão do profissional. Conheça o Dissero.">
+  </picture>
+</a>
+
+**[Dissero](https://dissero.bfldevlabs.studio/)** apoia a análise, a estratégia e a elaboração de minutas em Word na voz da banca.
+
 <a href="https://eluxi.bfldevlabs.studio/">
   <picture>
     <source media="(max-width: 1100px)" srcset="./assets/lex-profile/eluxi-mobile.svg">
@@ -99,15 +108,6 @@ São quatro produtos independentes. Você escolhe o recurso conforme o trabalho 
 </a>
 
 **[Zetema](https://zetema.bfldevlabs.studio/)** localiza jurisprudência e outras fontes oficiais e apoia a conferência de sua origem e teor.
-
-<a href="https://dissero.bfldevlabs.studio/">
-  <picture>
-    <source media="(max-width: 1100px)" srcset="./assets/lex-profile/dissero-mobile.svg">
-    <img src="./assets/lex-profile/dissero.svg" width="100%" alt="Dissero — Elaboração jurídica. Análise, estratégia e minutas em Word, com revisão e decisão do profissional. Conheça o Dissero.">
-  </picture>
-</a>
-
-**[Dissero](https://dissero.bfldevlabs.studio/)** apoia a análise, a estratégia e a elaboração de minutas em Word na voz da banca.
 
 A disponibilidade e as condições de acesso estão na página de cada produto.
 
