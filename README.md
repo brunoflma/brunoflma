@@ -12,9 +12,16 @@ Mantenho projetos abertos como **Jusmanizer, Claude Session Linker e MD Studio**
 <a href="https://github.com/brunoflma?tab=repositories">
   <picture>
     <source media="(max-width: 1100px)" srcset="./assets/lex-profile/activity-v4-mobile.svg">
-    <img src="./assets/lex-profile/activity-v4.svg" width="100%" alt="Atividade pública: 8 projetos próprios e 53 estrelas. Envios recentes: disserogateway (27/11); claude-session-linker (25/11); jusmanizer (25/11).">
+    <img src="./assets/lex-profile/activity-v4.svg" width="100%" alt="Atividade pública: 7 projetos e 54 estrelas. Consulta em 11/12/2026. Projetos públicos próprios, sem forks e sem o repositório do perfil. Datas em America/Fortaleza. Fonte: GitHub API. Envios recentes: jusmanizer (10/12), md-studio (03/12), claude-session-linker (29/11).">
   </picture>
 </a>
+
+<picture>
+  <source media="(max-width: 1100px)" srcset="./assets/lex-profile/project-stats-mobile.svg">
+  <img src="./assets/lex-profile/project-stats.svg" width="100%" alt="Atividade nos projetos públicos de Bruno Ferreira. Nos últimos 365 dias, 325 commits, 234 pull requests e 0 issues em 7 projetos. Sequência atual de 1 dia e maior sequência de 23 dias. Linguagens por volume de código em bytes: HTML 84,0%, TypeScript 8,1%, Python 6,2%, JavaScript 1,3%, Outras 0,4%.">
+</picture>
+
+As estatísticas consideram meus projetos públicos próprios, excluídos os forks e o repositório deste perfil. Um dia de atividade pode ter um commit na branch principal, um pull request ou uma issue que abri.
 
 <a name="projetos-abertos"></a>
 

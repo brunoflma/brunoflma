@@ -6,7 +6,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 from unittest.mock import patch
 
-from update_profile import ASSETS, ROOT, SVG, main, render, summarize
+from activity_panel import language_rows, render_activity
+from update_profile import ACTIVITY, ASSETS, ROOT, SVG, glyph_atlas, main, project_activity, render, streaks, summarize
 
 
 PROJECTS = [('jusmanizer', 'https://brunoflma.github.io/jusmanizer/'),
@@ -100,6 +101,50 @@ class ProfileTests(unittest.TestCase):
             with self.assertRaises(OSError):
                 main()
         self.assertEqual([path.read_bytes() for path in ASSETS], before)
+
+    def test_activity_counts_only_eligible_projects_in_the_local_window(self):
+        start = "2025-12-12T03:00:00Z"
+        before = "2025-12-12T02:59:59Z"
+        repo_path = "repos/brunoflma/public"
+
+        def pages(path, **params):
+            self.assertEqual(params["since"], start)
+            if path == repo_path + "/commits":
+                self.assertEqual(params["author"], "brunoflma")
+                return [{"commit": {"committer": {"date": d}}} for d in (start, before, "2026-12-10T18:00:00Z")]
+            self.assertEqual((path, params["creator"], params["state"]), (repo_path + "/issues", "brunoflma", "all"))
+            return [{"created_at": start, "pull_request": {}}, {"created_at": start}, {"created_at": before}]
+
+        rows = [repository("public"), repository("private", private=True), repository("fork", fork=True),
+                repository("brunoflma"), repository("unknown", visibility=None)]
+        with patch("update_profile.github_json", return_value={"Python": 4}) as api, patch("update_profile.paginated", pages):
+            result = project_activity(rows, date(2026, 12, 11))
+        api.assert_called_once_with(repo_path + "/languages")
+        self.assertEqual(result, {"commits": 2, "prs": 1, "issues": 1, "active_projects": 1,
+                                  "current": 1, "longest": 1, "languages": {"Python": 4}})
+
+    def test_streaks_and_language_shares(self):
+        dates = {date(2026, 12, d) for d in (1, 2, 3, 9, 10)}
+        self.assertEqual(streaks(dates, date(2026, 12, 10)), (2, 3))
+        self.assertEqual(streaks(dates, date(2026, 12, 11)), (2, 3))
+        self.assertEqual(streaks(dates, date(2026, 12, 12)), (0, 3))
+        self.assertEqual(streaks(set(), date(2026, 12, 12)), (0, 0))
+        rows = language_rows(dict(A=10, B=10, C=10, D=10, E=5, F=5))
+        self.assertEqual(rows, [(name, .2) for name in ("A", "B", "C", "D", "Outras")])
+        self.assertEqual(language_rows({}), [])
+
+    def test_empty_activity_panels_and_failed_detail_request(self):
+        empty = project_activity([], date(2026, 12, 11))
+        for mobile in (False, True):
+            panel = ET.fromstring(render_activity(empty, glyph_atlas(), mobile=mobile))
+            self.assertIn("Sem linguagens identificadas", panel.findtext(f"{{{SVG}}}desc"))
+        files = (*ASSETS, *ACTIVITY, ROOT / "README.md")
+        before = [p.read_bytes() for p in files]
+        with patch("sys.argv", ["update_profile.py", "--write"]), \
+                patch("update_profile.fetch_repositories", return_value=[repository("public")]), \
+                patch("update_profile.github_json", side_effect=OSError("unavailable")), self.assertRaises(OSError):
+            main()
+        self.assertEqual([p.read_bytes() for p in files], before)
 
     def test_dynamic_fields_update_without_changing_the_static_artwork(self):
         data = {"projects": 12, "stars": 1234, "recent": [{"name": "a" * 45, "date": "2026-10-23"}], "as_of": "2026-10-24"}
