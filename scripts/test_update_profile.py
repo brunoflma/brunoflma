@@ -2,12 +2,13 @@
 import unittest
 import xml.etree.ElementTree as ET
 from datetime import date
+from tempfile import TemporaryDirectory
 from html.parser import HTMLParser
 from pathlib import Path
 from unittest.mock import patch
 
 from activity_panel import language_rows, render_activity
-from update_profile import ACTIVITY, ASSETS, ROOT, SVG, glyph_atlas, main, project_activity, render, streaks, summarize
+from update_profile import ACTIVITY, ROOT, SVG, glyph_atlas, main, project_activity, streaks, summarize
 
 
 PROJECTS = [('jusmanizer', 'https://brunoflma.github.io/jusmanizer/'),
@@ -78,29 +79,30 @@ class ProfileTests(unittest.TestCase):
         self.assertEqual([x["name"] for x in result["recent"]], ["c", "b", "a"])
         self.assertEqual(result["projects"], 6)
 
-    def test_both_panels_escape_names_and_handle_empty_data(self):
-        for path in ASSETS:
-            source = path.read_text(encoding="utf-8")
-            for rows in [[], [repository('<script>&"')]]:
-                result = render(source, summarize(rows, date(2026, 9, 20)))
-                ET.fromstring(result)
+    def test_both_layouts_escape_names_and_handle_empty_data(self):
+        today = date(2026, 9, 20)
+        activity = project_activity([], today)
+        for mobile in (False, True):
+            for rows in ([], [repository('<script>&"')]):
+                summary = summarize(rows, today)
+                result = render_activity(summary, activity, glyph_atlas(), mobile)
+                tree = ET.fromstring(result)
                 self.assertNotIn("<script>", result)
                 if rows:
-                    field = ET.fromstring(result).find(f'.//{{{SVG}}}g[@id="recent-name-0"]')
-                    self.assertEqual(field.get("aria-label"), '<script>&"')
-                self.assertEqual(render(result, summarize(rows, date(2026, 9, 20))), result)
+                    self.assertIn('<script>&"', tree.findtext(f"{{{SVG}}}desc"))
+                self.assertEqual(render_activity(summary, activity, glyph_atlas(), mobile), result)
 
     def test_dates_follow_fortaleza_instead_of_utc(self):
         result = summarize([repository("late", pushed_at="2026-10-24T01:00:00Z")], date(2026, 10, 24))
         self.assertEqual(result["recent"][0]["date"], "2026-10-23")
 
     def test_provider_failure_preserves_both_panels(self):
-        before = [path.read_bytes() for path in ASSETS]
+        before = [path.read_bytes() for path in ACTIVITY]
         with patch('sys.argv', ['update_profile.py', '--write']), \
                 patch('update_profile.fetch_repositories', side_effect=OSError('provider unavailable')):
             with self.assertRaises(OSError):
                 main()
-        self.assertEqual([path.read_bytes() for path in ASSETS], before)
+        self.assertEqual([path.read_bytes() for path in ACTIVITY], before)
 
     def test_activity_counts_only_eligible_projects_in_the_local_window(self):
         start = "2025-12-12T03:00:00Z"
@@ -136,9 +138,9 @@ class ProfileTests(unittest.TestCase):
     def test_empty_activity_panels_and_failed_detail_request(self):
         empty = project_activity([], date(2026, 12, 11))
         for mobile in (False, True):
-            panel = ET.fromstring(render_activity(empty, glyph_atlas(), mobile=mobile))
+            panel = ET.fromstring(render_activity(summarize([], date(2026, 12, 11)), empty, glyph_atlas(), mobile=mobile))
             self.assertIn("Sem linguagens identificadas", panel.findtext(f"{{{SVG}}}desc"))
-        files = (*ASSETS, *ACTIVITY, ROOT / "README.md")
+        files = (*ACTIVITY, ROOT / "README.md")
         before = [p.read_bytes() for p in files]
         with patch("sys.argv", ["update_profile.py", "--write"]), \
                 patch("update_profile.fetch_repositories", return_value=[repository("public")]), \
@@ -146,24 +148,37 @@ class ProfileTests(unittest.TestCase):
             main()
         self.assertEqual([p.read_bytes() for p in files], before)
 
-    def test_dynamic_fields_update_without_changing_the_static_artwork(self):
-        data = {"projects": 12, "stars": 1234, "recent": [{"name": "a" * 45, "date": "2026-10-23"}], "as_of": "2026-10-24"}
-        for path in ASSETS:
-            source = path.read_text(encoding="utf-8")
-            original, changed = ET.fromstring(source), ET.fromstring(render(source, data))
-            fields = {node.get("id"): node for node in changed.findall(f'{{{SVG}}}g') if node.get("id")}
-            self.assertEqual(fields["metric-projects"].get("aria-label"), "12")
-            self.assertEqual(fields["metric-stars"].get("aria-label"), "1,2k")
-            self.assertEqual(fields["recent-name-1"].get("aria-label"), "—")
-            limit = 26 if original.get("width") == "600" else 38
-            self.assertEqual(fields["recent-name-0"].get("aria-label"), "a" * (limit - 1) + "…")
-            self.assertEqual(fields["updated-at"].get("aria-label"), "Atualizado em 24/10/2026")
-            static = lambda tree: [ET.tostring(node) for node in tree if not node.get("id")]
-            self.assertEqual(static(original), static(changed))
+    def test_one_responsive_image_with_consistent_type_and_complete_metrics(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        activity_section = readme.split('<a name="atividade"></a>')[1].split('<a name="projetos-abertos"></a>')[0]
+        self.assertEqual(activity_section.count("<picture>"), 1)
+        self.assertEqual(activity_section.count("<img "), 1)
+        self.assertTrue(all(path.name in activity_section for path in ACTIVITY))
+        summary = {"projects": 12, "stars": 1234, "recent": [{"name": "a" * 60, "date": "2026-10-23"}], "as_of": "2026-10-24"}
+        activity = project_activity([], date(2026, 10, 24))
+        for mobile in (False, True):
+            tree = ET.fromstring(render_activity(summary, activity, glyph_atlas(), mobile))
+            groups = tree.findall(f"{{{SVG}}}g")
+            self.assertEqual({g.get("data-face") for g in groups}, {"sans", "bold"})
+            self.assertTrue({"Atividade pública", "Repositórios atualizados", "Atividade em 365 dias", "Linguagens",
+                             "12", "1,2k", "23/10", "Atualizado em 24/10/2026"} <= {g.get("aria-label") for g in groups})
+            glyphs = [el.get("id") for el in tree.findall(f".//{{{SVG}}}defs/{{{SVG}}}path")]
+            self.assertEqual(len(glyphs), len(set(glyphs)))
+            uses = {el.get("href")[1:] for el in tree.iter(f"{{{SVG}}}use")}
+            self.assertIn("sans-2026", uses)  # The long name ends in a visible ellipsis.
+            self.assertEqual(uses, set(glyphs))
 
-    def test_missing_svg_field_fails_before_update(self):
-        with self.assertRaises(ValueError):
-            render("<svg/>", summarize([], date(2026, 9, 20)))
+    def test_missing_readme_image_fails_before_writing(self):
+        atlas = glyph_atlas()
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            readme = root / "README.md"
+            readme.write_text("missing image", encoding="utf-8")
+            with patch("sys.argv", ["update_profile.py", "--write"]), patch("update_profile.ROOT", root), patch(
+                "update_profile.glyph_atlas", return_value=atlas
+            ), patch("update_profile.fetch_repositories", return_value=[]), self.assertRaises(ValueError):
+                main()
+            self.assertEqual(readme.read_text(encoding="utf-8"), "missing image")
 
 
 if __name__ == "__main__":

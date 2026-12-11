@@ -9,7 +9,6 @@ on:
     paths:
       - "scripts/**"
       - "README.md"
-      - "assets/lex-profile/activity-v4*.svg"
       - "assets/lex-profile/project-stats*.svg"
       - ".github/workflows/profile-metrics.yml"
 
@@ -37,7 +36,7 @@ jobs:
         run: python3 scripts/update_profile.py --write
       - name: Publish changed panels
         run: |
-          outputs=(README.md assets/lex-profile/activity-v4*.svg assets/lex-profile/project-stats*.svg)
+          outputs=(README.md assets/lex-profile/project-stats*.svg)
           if git diff --quiet -- "${outputs[@]}"; then
             echo "Public data is already current."
             exit 0

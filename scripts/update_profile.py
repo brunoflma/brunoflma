@@ -12,11 +12,10 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, time, timedelta, timezone
 from pathlib import Path
-from activity_panel import draw_glyphs, render_activity
+from activity_panel import render_activity
 
 USERNAME = "brunoflma"
 ROOT = Path(__file__).resolve().parents[1]
-ASSETS = (ROOT / "assets/lex-profile/activity-v4.svg", ROOT / "assets/lex-profile/activity-v4-mobile.svg")
 ACTIVITY = tuple(ROOT / "assets/lex-profile" / name for name in ("project-stats.svg", "project-stats-mobile.svg"))
 LOCAL_ZONE = timezone(timedelta(hours=-3))  # America/Fortaleza
 SVG = "http://www.w3.org/2000/svg"
@@ -121,51 +120,6 @@ def glyph_atlas():
     return json.loads((ROOT / "scripts/profile-glyphs.json").read_text(encoding="utf-8"))
 
 
-def compact_number(value):
-    if value < 1000:
-        return str(value)
-    divisor, suffix = (1_000_000, "M") if value >= 1_000_000 else (1000, "k")
-    return f"{value / divisor:.1f}".replace(".", ",") + suffix
-
-
-def render(source, data):
-    tree = ET.fromstring(source)
-    atlas = glyph_atlas()
-    mobile = tree.get("width") == "600"
-    values = {"metric-projects": compact_number(data["projects"]),
-              "metric-stars": compact_number(data["stars"]),
-              "updated-at": "Atualizado em " + datetime.fromisoformat(data["as_of"]).strftime("%d/%m/%Y")}
-    for index in range(3):
-        item = data["recent"][index] if index < len(data["recent"]) else None
-        name = item["name"] if item else "—"
-        limit = 26 if mobile else 38
-        values[f"recent-name-{index}"] = name if len(name) <= limit else name[:limit - 1] + "…"
-        values[f"recent-date-{index}"] = datetime.fromisoformat(item["date"]).strftime("%d/%m") if item else ""
-    for field, value in values.items():
-        matches = tree.findall(f'.//{{{SVG}}}g[@id="{field}"]')
-        if len(matches) != 1:
-            raise ValueError(f"Expected exactly one SVG field: {field}")
-        target = matches[0]
-        font = atlas[target.attrib["data-face"]]
-        size = float(target.attrib["data-size"])
-        x, y = float(target.attrib["data-x"]), float(target.attrib["data-y"])
-        for child in list(target):
-            target.remove(child)
-        target.set("aria-label", value)
-        draw_glyphs(target, value, font, size, x, y, target.attrib["data-color"], target.attrib["data-align"])
-    title, desc = tree.find(f"{{{SVG}}}title"), tree.find(f"{{{SVG}}}desc")
-    if title is None or desc is None:
-        raise ValueError("Missing SVG title or description")
-    title.text = f"Atividade pública: {data['projects']} projetos e {data['stars']} estrelas"
-    stamp = datetime.fromisoformat(data["as_of"]).strftime("%d/%m/%Y")
-    desc.text = (f"Consulta em {stamp}. Projetos públicos próprios, sem forks e sem o repositório do perfil. "
-                 "Datas em America/Fortaleza. Fonte: GitHub API.")
-    if data["recent"]:
-        recent = ", ".join(f"{item['name']} ({datetime.fromisoformat(item['date']):%d/%m})" for item in data["recent"])
-        desc.text += f" Envios recentes: {recent}."
-    return ET.tostring(tree, encoding="unicode")
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
@@ -176,18 +130,15 @@ def main():
     repositories = fetch_repositories()
     data = summarize(repositories, today)
     activity = project_activity(repositories, today)
-    rendered = {path: render(path.read_text(encoding="utf-8"), data) for path in ASSETS}
-    for path in ACTIVITY:
-        rendered[path] = render_activity(activity, glyph_atlas(), mobile=path.stem.endswith("-mobile"))
+    rendered = {path: render_activity(data, activity, glyph_atlas(), mobile=path.stem.endswith("-mobile"))
+                for path in ACTIVITY}
     readme = ROOT / "README.md"
-    body = readme.read_text(encoding="utf-8")
-    for path in (ASSETS[0], ACTIVITY[0]):
-        tree = ET.fromstring(rendered[path])
-        alt = tree.findtext(f"{{{SVG}}}title") + ". " + tree.findtext(f"{{{SVG}}}desc")
-        pattern = rf'(<img src="\./assets/lex-profile/{re.escape(path.name)}" width="100%" alt=")[^"]*(">)'
-        body, edits = re.subn(pattern, lambda m: m[1] + escape(alt, quote=True) + m[2], body)
-        if edits != 1:
-            raise ValueError(f"Expected one README image for {path.name}")
+    tree = ET.fromstring(rendered[ACTIVITY[0]])
+    alt = tree.findtext(f"{{{SVG}}}title") + ". " + tree.findtext(f"{{{SVG}}}desc")
+    pattern = rf'(<img src="\./assets/lex-profile/{re.escape(ACTIVITY[0].name)}" width="100%" alt=")[^"]*(">)'
+    body, edits = re.subn(pattern, lambda m: m[1] + escape(alt, quote=True) + m[2], readme.read_text(encoding="utf-8"))
+    if edits != 1:
+        raise ValueError("Expected one activity image in the profile README")
     rendered[readme] = body
     # Publish a single snapshot only after all requests and renders succeed.
     changed = [path for path, content in rendered.items() if not path.exists() or path.read_text(encoding="utf-8") != content]
