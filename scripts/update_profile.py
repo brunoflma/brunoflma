@@ -16,7 +16,7 @@ from activity_panel import render_activity
 
 USERNAME = "brunoflma"
 ROOT = Path(__file__).resolve().parents[1]
-ACTIVITY = tuple(ROOT / "assets/lex-profile" / name for name in ("project-stats-v2.svg", "project-stats-v2-mobile.svg"))
+ACTIVITY = tuple(ROOT / "assets/lex-profile" / name for name in ("project-stats-v3.svg", "project-stats-v3-mobile.svg"))
 LOCAL_ZONE = timezone(timedelta(hours=-3))  # America/Fortaleza
 SVG = "http://www.w3.org/2000/svg"
 ET.register_namespace("", SVG)
