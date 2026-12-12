@@ -1,0 +1,27 @@
+{
+  "projeto": "brunoflma",
+  "futuro": "lexoperandi.com.br",
+  "suporte": "suporte@lexoperandi.com.br",
+  "atual": "bfldevlabs.studio",
+  "testesDeRejeicao": [],
+  "contatos": [
+    "SECURITY.md"
+  ],
+  "produtos": {
+    "dissero": "dissero",
+    "eluxi": "eluxi",
+    "fons": "fons",
+    "zetema": "zetema"
+  },
+  "limites": {
+    "README.md|dissero.bfldevlabs.studio": 2,
+    "README.md|eluxi.bfldevlabs.studio": 2,
+    "README.md|fons.bfldevlabs.studio": 2,
+    "README.md|lexoperandi.bfldevlabs.studio": 1,
+    "README.md|zetema.bfldevlabs.studio": 2,
+    "scripts/test_update_profile.py|dissero.bfldevlabs.studio": 1,
+    "scripts/test_update_profile.py|eluxi.bfldevlabs.studio": 1,
+    "scripts/test_update_profile.py|fons.bfldevlabs.studio": 1,
+    "scripts/test_update_profile.py|zetema.bfldevlabs.studio": 1
+  }
+}
