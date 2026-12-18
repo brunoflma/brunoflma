@@ -5,7 +5,7 @@
 
 Sou **Bruno Ferreira**. Trabalho há mais de 15 anos com infraestrutura, sistemas, redes e segurança. Hoje aplico essa experiência em **DevOps, Cloud e IA generativa**, criando ferramentas para pesquisa, documentos e produtividade.
 
-Mantenho projetos abertos como **Jusmanizer, Claude Session Linker, MD Studio e musebackup** e desenvolvo as soluções jurídicas do ecossistema **Lex Operandi**.
+Mantenho projetos abertos como **Jusmanizer, Claude Session Linker, MD Studio, musebackup e muse-prompts** e desenvolvo as soluções jurídicas do ecossistema **Lex Operandi**.
 
 <a name="atividade"></a>
 
@@ -64,6 +64,15 @@ Mantenho projetos abertos como **Jusmanizer, Claude Session Linker, MD Studio e 
 </a>
 
 **[musebackup](https://github.com/brunoflma/musebackup)** é um prompt pronto para o seu agente montar backup diário de si mesmo, uma base de conhecimento própria e uma rotina diária contra se perder e degradar. É só copiar o link do repositório e colar no seu Muse.
+
+<a href="https://github.com/brunoflma/muse-prompts">
+  <picture>
+    <source media="(max-width: 1100px)" srcset="./assets/lex-profile/muse-prompts-mobile.svg">
+    <img src="./assets/lex-profile/muse-prompts.svg" width="100%" alt="muse-prompts. Biblioteca gratuita de prompts para memória, rotinas, segurança, notícias e preço. Conheça o projeto.">
+  </picture>
+</a>
+
+**[muse-prompts](https://brunoflma.github.io/muse-prompts/)** é uma biblioteca gratuita de prompts prontos para copiar e colar no seu Muse: proteger a memória do agente, montar rotinas, vigiar segurança, resumir e-mails e avisar quando o preço cair. [Código e documentação](https://github.com/brunoflma/muse-prompts).
 
 Também mantenho o **[Context Guardian](https://github.com/brunoflma/context-guardian)**, para preservar decisões e preparar a retomada de conversas longas, e o **[Context Status](https://github.com/brunoflma/context-status)**, para estimar o uso de contexto e acompanhar decisões em conversas com IA.
 
