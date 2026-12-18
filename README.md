@@ -67,8 +67,8 @@ Mantenho projetos abertos como **Jusmanizer, Claude Session Linker, MD Studio, m
 
 <a href="https://github.com/brunoflma/muse-prompts">
   <picture>
-    <source media="(max-width: 1100px)" srcset="./assets/lex-profile/muse-prompts-mobile.svg">
-    <img src="./assets/lex-profile/muse-prompts.svg" width="100%" alt="muse-prompts. Biblioteca gratuita de prompts para memória, rotinas, segurança, notícias e preço. Conheça o projeto.">
+    <source media="(max-width: 1100px)" srcset="./assets/lex-profile/muse-prompts-v2-mobile.svg">
+    <img src="./assets/lex-profile/muse-prompts-v2.svg" width="100%" alt="muse-prompts. Biblioteca gratuita de prompts para memória, rotinas, segurança, notícias e preço. Conheça o projeto.">
   </picture>
 </a>
 
