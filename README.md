@@ -57,7 +57,10 @@ Mantenho projetos abertos como **Jusmanizer, Claude Session Linker, MD Studio e 
 **[MD Studio](https://brunoflma.github.io/md-studio/)** reúne leitura, edição visual e código-fonte de Markdown em um único HTML, aberto no navegador. [Código e documentação](https://github.com/brunoflma/md-studio).
 
 <a href="https://github.com/brunoflma/musebackup">
-  <img src="https://raw.githubusercontent.com/brunoflma/musebackup/main/capa.webp" width="100%" alt="musebackup. Backup e memória do seu agente, protegidos todos os dias. Conheça o projeto.">
+  <picture>
+    <source media="(max-width: 1100px)" srcset="./assets/lex-profile/musebackup-mobile.svg">
+    <img src="./assets/lex-profile/musebackup.svg" width="100%" alt="musebackup. Backup diário, base de conhecimento e rotina contra se perder e degradar, num prompt pronto. Conheça o projeto.">
+  </picture>
 </a>
 
 **[musebackup](https://github.com/brunoflma/musebackup)** é um prompt pronto para o seu agente montar backup diário de si mesmo, uma base de conhecimento própria e uma rotina diária contra se perder e degradar. É só copiar o link do repositório e colar no seu Muse.
