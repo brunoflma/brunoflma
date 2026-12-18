@@ -5,7 +5,7 @@
 
 Sou **Bruno Ferreira**. Trabalho há mais de 15 anos com infraestrutura, sistemas, redes e segurança. Hoje aplico essa experiência em **DevOps, Cloud e IA generativa**, criando ferramentas para pesquisa, documentos e produtividade.
 
-Mantenho projetos abertos como **Jusmanizer, Claude Session Linker e MD Studio** e desenvolvo as soluções jurídicas do ecossistema **Lex Operandi**.
+Mantenho projetos abertos como **Jusmanizer, Claude Session Linker, MD Studio e musebackup** e desenvolvo as soluções jurídicas do ecossistema **Lex Operandi**.
 
 <a name="atividade"></a>
 
@@ -55,6 +55,12 @@ Mantenho projetos abertos como **Jusmanizer, Claude Session Linker e MD Studio**
 </a>
 
 **[MD Studio](https://brunoflma.github.io/md-studio/)** reúne leitura, edição visual e código-fonte de Markdown em um único HTML, aberto no navegador. [Código e documentação](https://github.com/brunoflma/md-studio).
+
+<a href="https://github.com/brunoflma/musebackup">
+  <img src="https://raw.githubusercontent.com/brunoflma/musebackup/main/capa.webp" width="100%" alt="musebackup. Backup e memória do seu agente, protegidos todos os dias. Conheça o projeto.">
+</a>
+
+**[musebackup](https://github.com/brunoflma/musebackup)** é um prompt pronto para o seu agente montar backup diário de si mesmo, uma base de conhecimento própria e uma rotina diária contra se perder e degradar. É só copiar o link do repositório e colar no seu Muse.
 
 Também mantenho o **[Context Guardian](https://github.com/brunoflma/context-guardian)**, para preservar decisões e preparar a retomada de conversas longas, e o **[Context Status](https://github.com/brunoflma/context-status)**, para estimar o uso de contexto e acompanhar decisões em conversas com IA.
 
